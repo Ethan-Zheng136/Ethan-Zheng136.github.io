@@ -9,10 +9,10 @@
         <span class="greeting-letter" style="--delay:{{ delay }}ms">
           {%- if letter == "👋" -%}
             <img src="{{ '/images/Hi.gif' | relative_url }}" width="40" height="39" alt="">
-            {%- assign delay = delay | plus: 1250 -%}
+            {%- assign delay = delay | plus: 1500 -%}
           {%- else -%}
             {{- letter | escape -}}
-            {%- assign delay = delay | plus: 125 -%}
+            {%- assign delay = delay | plus: 150 -%}
           {%- endif -%}
         </span>
       {%- endfor -%}

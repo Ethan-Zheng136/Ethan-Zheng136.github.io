@@ -21,9 +21,9 @@ class HomepageTest < Minitest::Test
     assert_equal "/preview/images/Hi.gif", heading.at_css("img")["src"]
     delays = letters.map { |letter| Integer(letter["style"].match(/--delay:(\d+)ms/)[1]) }
     assert_equal 0, delays.first
-    assert_equal 4500, delays.last
+    assert_equal 5400, delays.last
     delays.each_cons(2).with_index do |(before, after), index|
-      assert_equal(letters[index].at_css("img") ? 1250 : 125, after - before)
+      assert_equal(letters[index].at_css("img") ? 1500 : 150, after - before)
     end
   end
 
@@ -43,12 +43,27 @@ class HomepageTest < Minitest::Test
       heading.at_css("img").replace("👋")
       assert_equal GREETING, heading.text.strip
       assert_equal GREETING.split, heading.css('.greeting-word[aria-hidden="true"]').map(&:text)
-      assert_equal %w[Neolix Neolix-AD], page.css("a[href='#{NEOLIX}']").map(&:text)
-      assert_equal "", page.xpath("//li//a[text()='Neolix']").first["href"]
+      assert_equal NEOLIX, page.xpath("//li//a[text()='Neolix']").first["href"]
+      neolix_card = page.at_css("a.experience-card[href='#{NEOLIX}']")
+      refute_nil neolix_card
+      assert_equal "Neolix", neolix_card.at_css("strong").text
+      assert_equal "/images/logo/neolix-logo.png", neolix_card.at_css("img")["src"]
       hyper = page.css(".publication-card").find { |card| card.at_css('img[alt="Hyper"]') }
       links = hyper.css("a").to_h { |link| [link.text, link["href"]] }
       assert_equal "https://github.com/Ethan-Zheng136/Hyper-2", links["[code]"]
       assert_equal "https://arxiv.org/abs/2608.22238", links["[arxiv]"]
+
+      papers = {
+        "Does It Appear Less AI-Generated? Using Flow Matching to Test Detectors Across a Continuum of Rewrite Strengths" => ["2605.00924", "DIAL"],
+        "Composable Driving Style for End-to-End Autonomous Driving" => ["2610.14802", "Drive-Yourself"]
+      }
+      papers.each do |title, (arxiv_id, repo)|
+        card = page.css(".publication-card").find { |item| item.at_css("strong").text == title }
+        refute_nil card, "Missing publication: #{title}"
+        links = card.css("a").to_h { |link| [link.text, link["href"]] }
+        assert_equal "https://arxiv.org/abs/#{arxiv_id}", links["[arxiv]"]
+        assert_equal "https://github.com/Ethan-Zheng136/#{repo}", links["[code]"]
+      end
     end
   end
 end

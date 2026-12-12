@@ -37,6 +37,13 @@ redirect_from:
         text-decoration: none;
         color: #ca6f6f;
     }
+    .experience-container a.experience-card {
+        color: inherit;
+        text-decoration: none !important;
+    }
+    a.experience-card .role em {
+        color: #ca6f6f;
+    }
     .experience-container {
         display: grid;
         grid-template-columns: repeat(3, 1fr); /* 桌面端每行 3 个 */
@@ -550,7 +557,7 @@ I got my B.Eng. degree from [Huazhong University of Science and Technology]() (2
 
 News
 ---------------
-- *Internship completed at [Neolix]()*
+- *Internship completed at [Neolix](https://www.neolix.ai/en)*
 - *[Hyper²]() is accepted in BMVC 2026🔥*
 - *[DriveCombo]() is accepted in CVPR 2026🔥*
 - *[UMPE](https://github.com/Ethan-Zheng136/UMPE) is accepted in ICRA 2026 (Oral Presentation)🔥*
@@ -571,14 +578,14 @@ Experience
             <div class="role">Ph.D at <a href="https://lvchen.wixsite.com/automan"><em>AutoMan@NTU</em></a></div>
         </div>
     </div>
-    <div class="experience-card">
-        <img src="/images/logo/neolix-logo.png" alt="Neolix" class="experience-logo">
+    <a class="experience-card" href="https://www.neolix.ai/en" aria-label="Neolix official website">
+        <img src="/images/logo/neolix-logo.png" alt="" class="experience-logo">
         <div class="experience-info">
             <strong>Neolix</strong>
             <div class="date">Feb 2026 – Nov 2026</div>
-            <div class="role">Research Intern at <a href="https://www.neolix.ai/en"><em>Neolix-AD</em></a></div>
+            <div class="role">Research Intern at <em>Neolix-AD</em></div>
         </div>
-    </div>
+    </a>
     <div class="experience-card">
         <img src="/images/logo/westlake-logo.png" alt="Westlake University" class="experience-logo">
         <div class="experience-info">
@@ -624,20 +631,22 @@ Projects
 
 <div class="publication-card">
 <div style="display: flex; align-items: center;">
-    <img src="images/publication/YOUDrive/youdrive_pipeline.png" alt="YouDrive" width="200" height="100" style="margin-right: 20px;">
+    <img src="images/publication/YOUDrive/youdrive_pipeline.png" alt="Composable driving-style planner architecture" width="200" height="100" style="margin-right: 20px;">
     <div>
-        <strong>YOUDrive: Driving Style as a Steerable Axis for Personalized End-to-End Driving</strong><br>
+        <strong>Composable Driving Style for End-to-End Autonomous Driving</strong><br>
        <i style="font-size: 13px;">
     <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>,
+    <a href="#" target="_blank"><strong>Lidong Yu</strong></a>,
+    <a href="#" target="_blank"><strong>Tianyu Gao</strong></a>,
     <a href="#" target="_blank"><strong>Jiashu Li</strong></a>,
     <a href="#" target="_blank"><strong>Jiaxing Chen</strong></a>,
-    <a href="#" target="_blank"><strong>Tianyu Gao</strong></a>,
-    <a href="#" target="_blank"><strong>Lidong Yu</strong></a>&dagger;
+    <strong>Wilfred Ariel Mulyawan</strong>,
+    <strong>Chen Lv</strong>&dagger;
     </i><br>
-    YOUDrive treats driving style as a continuous, composable axis on a VLA backbone: a flow-matching decoder commits to feasible trajectories instead of averaging, and each persona is a low-rank task vector scaled by one coefficient. The Style Alignment Score (SAS) reports style independently of safety; on NAVSIM, a single coefficient traces a controllable style path while keeping PDMS above 0.90 (up to 0.954).<br> 
+    The planner learns a vector for each driving style. At inference, scaling and combining these vectors changes how it accelerates, brakes, and follows other vehicles. The Style Alignment Score tracks these behavioral changes. On NAVSIM, PDMS stays above 0.90 across the six styles and their tested blends, reaching 0.954.<br>
     <b><i style="color:#83a1c7;">CVPR 2027 submission &nbsp;</i></b>
-    <a href="https://ethan-zheng136.github.io/" target="_blank"><em>[arxiv]</em></a>
-    <a href="https://ethan-zheng136.github.io/" target="_blank"><em>[code]</em></a>
+    <a href="https://arxiv.org/abs/2610.14802" target="_blank"><em>[arxiv]</em></a>
+    <a href="https://github.com/Ethan-Zheng136/Drive-Yourself" target="_blank"><em>[code]</em></a>
     <a href="https://ethan-zheng136.github.io/" target="_blank"><em>[dataset]</em></a>
     </div>
 </div>    
@@ -658,17 +667,17 @@ Projects
 </div>
 
 <div class="publication-card">
-    <img src="images/publication/StyleShield/styleshield.png" alt="StyleShield" width="200" height="100" style="margin-right: 20px;">
+    <img src="images/publication/StyleShield/styleshield.png" alt="DIAL model architecture" width="200" height="100" style="margin-right: 20px;">
     <div>
-        <strong>StyleShield: Exposing the Fragility of AIGC Detectors through Continuous Controllable Style Transfer</strong><br>
+        <strong>Does It Appear Less AI-Generated? Using Flow Matching to Test Detectors Across a Continuum of Rewrite Strengths</strong><br>
         <i style="font-size: 13px;">
         <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>&dagger;
         </i><br>
-        StyleShield, the first flow matching framework for conditional text style transfer in continuous token embedding space. A single parameter γ provides smooth, continuous control over the evasion--preservation trade-off, fundamentally inaccessible to discrete-token methods. <br>
+        DIAL uses flow matching to rewrite the same passage at different strengths. Comparing detector scores and human ratings across these rewrites shows how stylistic changes affect judgments of AI authorship and how much of the original meaning survives.<br>
         <b><i style="color:#83a1c7;">NAACL 2027 submission &nbsp;</i></b>
         <a href="https://arxiv.org/abs/2605.00924" target="_blank"><em>[arxiv]</em></a>
-        <a href="https://github.com/Ethan-Zheng136/StyleShield"><em>[code]</em></a>
-        <a href="https://github.com/Ethan-Zheng136/StyleShield"><em>[dataset]</em></a>
+        <a href="https://github.com/Ethan-Zheng136/DIAL"><em>[code]</em></a>
+        <a href="https://github.com/Ethan-Zheng136/DIAL"><em>[dataset]</em></a>
     </div>
 </div>
 
