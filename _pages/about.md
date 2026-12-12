@@ -558,8 +558,8 @@ I got my B.Eng. degree from [Huazhong University of Science and Technology]() (2
 News
 ---------------
 - *Internship completed at [Neolix](https://www.neolix.ai/en)*
-- *[Hyper²]() is accepted in BMVC 2026🔥*
-- *[DriveCombo]() is accepted in CVPR 2026🔥*
+- *[Hyper²](https://bmvc2026.bmva.org/proceedings/papers/paper_00149/) is accepted in BMVC 2026🔥*
+- *[DriveCombo](https://openaccess.thecvf.com/content/CVPR2026/html/Ma_DriveCombo_Benchmarking_Compositional_Traffic_Rule_Reasoning_in_Autonomous_Driving_CVPR_2026_paper.html) is accepted in CVPR 2026🔥*
 - *[UMPE](https://github.com/Ethan-Zheng136/UMPE) is accepted in ICRA 2026 (Oral Presentation)🔥*
 - *[Delving into Uncertainty](https://github.com/Ethan-Zheng136/Map-Uncertainty-for-Trajectory-Prediction) is accepted in IROS 2025 (Oral Presentation)🔥*
 - *[Chameleon](https://github.com/XR-Lee/neural-symbolic) is accepted in ICRA 2025 (Oral Presentation)🔥*

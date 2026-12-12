@@ -44,6 +44,9 @@ class HomepageTest < Minitest::Test
       assert_equal GREETING, heading.text.strip
       assert_equal GREETING.split, heading.css('.greeting-word[aria-hidden="true"]').map(&:text)
       assert_equal NEOLIX, page.xpath("//li//a[text()='Neolix']").first["href"]
+      news = page.at_css("#news + ul").css("a").to_h { |link| [link.text, link["href"]] }
+      assert_equal "https://bmvc2026.bmva.org/proceedings/papers/paper_00149/", news["Hyper²"]
+      assert_equal "https://openaccess.thecvf.com/content/CVPR2026/html/Ma_DriveCombo_Benchmarking_Compositional_Traffic_Rule_Reasoning_in_Autonomous_Driving_CVPR_2026_paper.html", news["DriveCombo"]
       neolix_card = page.at_css("a.experience-card[href='#{NEOLIX}']")
       refute_nil neolix_card
       assert_equal "Neolix", neolix_card.at_css("strong").text
