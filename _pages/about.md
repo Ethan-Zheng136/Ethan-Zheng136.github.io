@@ -536,7 +536,7 @@ redirect_from:
 
 I am a PhD student at [AutoMan@NTU](https://lvchen.wixsite.com/automan), advised by [Prof. Chen Lyu](https://lvchen.wixsite.com/automan), passionate about *Embodied AI, Autonomous Driving and Computer Vision*.
 
-Previously I worked at [LightWheel](), [Neolix]((https://neolix.net/)), [AIR@THU](https://air.tsinghua.edu.cn/en/) with [Prof. Hao Zhao](https://sites.google.com/view/fromandto) and [Autolab@WLU](https://github.com/westlake-autolab) with [Prof. Kaicheng Yu](https://www.yukaicheng.cn/).  
+Previously I worked at [LightWheel](), [Neolix](https://www.neolix.ai/en), [AIR@THU](https://air.tsinghua.edu.cn/en/) with [Prof. Hao Zhao](https://sites.google.com/view/fromandto) and [Autolab@WLU](https://github.com/westlake-autolab) with [Prof. Kaicheng Yu](https://www.yukaicheng.cn/).
 
 I got my B.Eng. degree from [Huazhong University of Science and Technology]() (2021.9 - 2025.6).
 
@@ -570,7 +570,7 @@ Experience
         <div class="experience-info">
             <strong>Neolix</strong>
             <div class="date">Feb 2026 – Nov 2026</div>
-            <div class="role">Research Intern at <a href="https://neolix.net/"><em>Neolix-AD</em></a></div>
+            <div class="role">Research Intern at <a href="https://www.neolix.ai/en"><em>Neolix-AD</em></a></div>
         </div>
     </div>
     <div class="experience-card">
@@ -677,8 +677,8 @@ Projects
         </i><br>
         Hyper<sup>2</sup> identifies cross-geometry mismatch as the bottleneck of hyperbolic point cloud completion and resolves it via dual-space consistency, achieving 22.9% CD reduction with only 1.6% FLOPs overhead.<br>
         <b><i style="color:#83a1c7;">BMVC 2026 &nbsp;</i></b>
-        <a href="https://ethan-zheng136.github.io/" target="_blank"><em>[arxiv]</em></a>
-        <a href="https://ethan-zheng136.github.io/"><em>[code]</em></a>
+        <a href="https://arxiv.org/abs/2608.22238" target="_blank"><em>[arxiv]</em></a>
+        <a href="https://github.com/Ethan-Zheng136/Hyper-2"><em>[code]</em></a>
         <a href="https://ethan-zheng136.github.io/"><em>[dataset]</em></a>
     </div>
 </div>
