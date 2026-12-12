@@ -27,3 +27,7 @@ DIAL 的论文题名取自 [arXiv v3](https://arxiv.org/abs/2605.00924v3)，代�
 News 中的 Hyper² 和 DriveCombo 分别链接到 BMVC 2026 与 CVPR 2026 的官方论文集条目。
 
 修改时间：2026-12-12 17:11:25 +0800
+
+News 中的 UMPE（ICRA 2026）、Delving into Uncertainty（IROS 2025）和 Chameleon（ICRA 2025）均通过 DOI 链接到 IEEE Xplore 会议论文页。
+
+修改时间：2026-12-12 17:16:24 +0800

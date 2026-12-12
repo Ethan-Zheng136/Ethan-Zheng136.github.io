@@ -47,6 +47,9 @@ class HomepageTest < Minitest::Test
       news = page.at_css("#news + ul").css("a").to_h { |link| [link.text, link["href"]] }
       assert_equal "https://bmvc2026.bmva.org/proceedings/papers/paper_00149/", news["Hyper²"]
       assert_equal "https://openaccess.thecvf.com/content/CVPR2026/html/Ma_DriveCombo_Benchmarking_Compositional_Traffic_Rule_Reasoning_in_Autonomous_Driving_CVPR_2026_paper.html", news["DriveCombo"]
+      assert_equal "https://doi.org/10.1109/ICRA57385.2026.11696336", news["UMPE"]
+      assert_equal "https://doi.org/10.1109/IROS60139.2025.11247498", news["Delving into Uncertainty"]
+      assert_equal "https://doi.org/10.1109/ICRA55743.2025.11127684", news["Chameleon"]
       neolix_card = page.at_css("a.experience-card[href='#{NEOLIX}']")
       refute_nil neolix_card
       assert_equal "Neolix", neolix_card.at_css("strong").text
