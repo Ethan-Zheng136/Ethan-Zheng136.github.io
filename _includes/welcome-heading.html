@@ -1,0 +1,22 @@
+{%- assign greeting = "Hi there 👋 Welcome to my Homepage!" -%}
+{%- assign words = greeting | split: " " -%}
+{%- assign delay = 0 -%}
+<h1 class="main-heading" aria-label="{{ greeting | escape }}">
+  {%- for word in words -%}
+    <span class="greeting-word" aria-hidden="true">
+      {%- assign letters = word | split: "" -%}
+      {%- for letter in letters -%}
+        <span class="greeting-letter" style="--delay:{{ delay }}ms">
+          {%- if letter == "👋" -%}
+            <img src="{{ '/images/Hi.gif' | relative_url }}" width="40" height="39" alt="">
+            {%- assign delay = delay | plus: 1250 -%}
+          {%- else -%}
+            {{- letter | escape -}}
+            {%- assign delay = delay | plus: 125 -%}
+          {%- endif -%}
+        </span>
+      {%- endfor -%}
+    </span>
+    {%- unless forloop.last %}&#32;{% endunless -%}
+  {%- endfor -%}
+</h1>

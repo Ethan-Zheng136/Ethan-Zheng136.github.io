@@ -165,37 +165,43 @@ redirect_from:
     }
 
 </style>
-<html> 
-<head>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap');
-        body {
-            background-color:	 #FFFFFF;
-            font-family: 'Arial Rounded MT Bold', 'Verdana', sans-serif;
-            font-size: 15px;
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap');
+    body {
+        background-color:	 #FFFFFF;
+        font-family: 'Arial Rounded MT Bold', 'Verdana', sans-serif;
+        font-size: 15px;
+    }
+    .main-heading {
+        font-family: 'Permanent Marker', cursive;
+        text-align: center;
+        color: #ca6f6f;
+    }
+    .greeting-word {
+        white-space: nowrap;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .greeting-letter {
+            animation: greeting-appear 1ms step-end var(--delay) backwards;
         }
-        .main-heading {
-            font-family: 'Permanent Marker', cursive;
-            text-align: center;
-            color: #ca6f6f;
+        @keyframes greeting-appear {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
-        div.markdown-body a,a {
-            text-decoration: none !important;
-            color: #ca6f6f;
-            transition: all 0.3s ease; /* 平滑过渡效果 */
-        }
-        div.markdown-body a:hover, a:hover {
-            color: #c71585;            /* 悬浮时变深一点的颜色 */
-            text-decoration: underline; /* 加上悬浮时的下划线 */
-        }
-    </style>
-</head>
-<body>
-<h1 class="main-heading">Hi there <img src="images/Hi.gif" width="40px"> Welcome to my Homepage!</h1>
-</body>
-</html>
+    }
+    div.markdown-body a,a {
+        text-decoration: none !important;
+        color: #ca6f6f;
+        transition: all 0.3s ease; /* 平滑过渡效果 */
+    }
+    div.markdown-body a:hover, a:hover {
+        color: #c71585;            /* 悬浮时变深一点的颜色 */
+        text-decoration: underline; /* 加上悬浮时的下划线 */
+    }
+</style>
+{% include welcome-heading.html %}
 
 <!-- ========================= PARTICLES BACKGROUND START =========================
      背景粒子网络特效。想还原：整段删除本注释到 END 之间的内容即可，
