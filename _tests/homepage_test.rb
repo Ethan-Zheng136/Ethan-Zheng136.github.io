@@ -34,11 +34,34 @@ class HomepageTest < Minitest::Test
     assert_equal "", links.find { |link| link.text == "LightWheel" }["href"]
   end
 
+  def test_only_guantian_is_bold_in_each_author_list
+    cards = Nokogiri::HTML.fragment(File.read(File.join(ROOT, "_pages/about.md"))).css(".publication-card")
+    refute_empty cards
+    cards.each do |card|
+      authors = card.at_css(".publication-authors")
+      refute_nil authors, card.at_css("strong").text
+      assert_equal ["Guantian Zheng"], authors.css("strong, b").map(&:text), card.at_css("strong").text
+    end
+  end
+
   def test_built_homepage_greeting_and_links
     Dir.mktmpdir do |destination|
       assert system({ "JEKYLL_ENV" => "production" }, "bundle", "exec", "jekyll", "build",
                     "--destination", destination, chdir: ROOT)
       page = Nokogiri::HTML(File.read(File.join(destination, "index.html")))
+      cards = page.css(".publication-card")
+      refute_empty cards
+      cards.each do |card|
+        authors = card.at_css(".publication-authors")
+        refute_nil authors, card.at_css("strong").text
+        assert_equal ["Guantian Zheng"], authors.css("a > strong").map(&:text)
+        assert_empty authors.css('a:not([href]), a[href="#"]')
+        assert_match(/\A[\s,†]*\z/, authors.xpath("./text()").map(&:text).join)
+      end
+      driving = cards.find { |card| card.at_css("strong").text.start_with?("Composable Driving Style") }
+      assert_equal ["Wilfred Ariel Mulyawan", "Chen Lv"],
+                   driving.css(".publication-authors > span").map(&:text).last(2)
+
       heading = page.at_css("h1.main-heading")
       heading.at_css("img").replace("👋")
       assert_equal GREETING, heading.text.strip
@@ -66,6 +89,7 @@ class HomepageTest < Minitest::Test
       papers.each do |title, (arxiv_id, repo)|
         card = page.css(".publication-card").find { |item| item.at_css("strong").text == title }
         refute_nil card, "Missing publication: #{title}"
+        assert_equal "ACL 2027 submission", card.at_css("b i").text.tr("\u00a0", " ").strip if repo == "DIAL"
         links = card.css("a").to_h { |link| [link.text, link["href"]] }
         assert_equal "https://arxiv.org/abs/#{arxiv_id}", links["[arxiv]"]
         assert_equal "https://github.com/Ethan-Zheng136/#{repo}", links["[code]"]

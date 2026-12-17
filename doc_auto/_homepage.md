@@ -31,3 +31,11 @@ News 中的 Hyper² 和 DriveCombo 分别链接到 BMVC 2026 与 CVPR 2026 的�
 News 中的 UMPE（ICRA 2026）、Delving into Uncertainty（IROS 2025）和 Chameleon（ICRA 2025）均通过 DOI 链接到 IEEE Xplore 会议论文页。
 
 修改时间：2026-12-12 17:16:24 +0800
+
+## 论文作者样式与投稿信息
+
+首页论文卡片的作者行共用 `.publication-authors`，使用 13px 斜体，只有 Guantian Zheng 加粗。带主页的姓名用链接，其余姓名用 `span`，两者都显示为 `#ca6f6f`。共同一作和通讯作者标记保留在姓名外。DIAL 卡片显示 ACL 2027 submission。
+
+运行 `bundle exec ruby _tests/homepage_test.rb` 检查作者加粗范围、构建后的姓名标签和 DIAL 投稿信息。
+
+修改时间：2026-12-17 21:39:07 +0800

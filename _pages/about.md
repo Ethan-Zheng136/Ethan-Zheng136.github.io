@@ -97,6 +97,9 @@ redirect_from:
     .publication-card i {
         color: #6b7280;
     }
+    .publication-authors {
+        font-size: 13px;
+    }
     .publication-card:hover {
        
         box-shadow: 0 8px 16px rgba(0,0,0,0.1);
@@ -198,7 +201,7 @@ redirect_from:
             to { opacity: 1; }
         }
     }
-    div.markdown-body a,a {
+    div.markdown-body a, a, .publication-authors > span {
         text-decoration: none !important;
         color: #ca6f6f;
         transition: all 0.3s ease; /* 平滑过渡效果 */
@@ -634,14 +637,14 @@ Projects
     <img src="images/publication/YOUDrive/youdrive_pipeline.png" alt="Composable driving-style planner architecture" width="200" height="100" style="margin-right: 20px;">
     <div>
         <strong>Composable Driving Style for End-to-End Autonomous Driving</strong><br>
-       <i style="font-size: 13px;">
+       <i class="publication-authors">
     <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>,
-    <a href="#" target="_blank"><strong>Lidong Yu</strong></a>,
-    <a href="#" target="_blank"><strong>Tianyu Gao</strong></a>,
-    <a href="#" target="_blank"><strong>Jiashu Li</strong></a>,
-    <a href="#" target="_blank"><strong>Jiaxing Chen</strong></a>,
-    <strong>Wilfred Ariel Mulyawan</strong>,
-    <strong>Chen Lv</strong>&dagger;
+    <span>Lidong Yu</span>,
+    <span>Tianyu Gao</span>,
+    <span>Jiashu Li</span>,
+    <span>Jiaxing Chen</span>,
+    <span>Wilfred Ariel Mulyawan</span>,
+    <span>Chen Lv</span>&dagger;
     </i><br>
     The planner learns a vector for each driving style. At inference, scaling and combining these vectors changes how it accelerates, brakes, and follows other vehicles. The Style Alignment Score tracks these behavioral changes. On NAVSIM, PDMS stays above 0.90 across the six styles and their tested blends, reaching 0.954.<br>
     <b><i style="color:#83a1c7;">CVPR 2027 submission &nbsp;</i></b>
@@ -657,9 +660,9 @@ Projects
     <img src="images/publication/ATLAS/overview.png" alt="ATLAS" width="200" height="100" style="margin-right: 20px;">
     <div>
         <strong>ATLAS: Large-Scale Multimodal Autonomous-Driving Backbone Pre-training</strong><br>
-       <i style="font-size: 13px;">
+       <i class="publication-authors">
     <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>,
-    <a href="#" target="_blank"><strong>Lidong Yu</strong></a>&dagger;
+    <span>Lidong Yu</span>&dagger;
     </i><br>
     ATLAS is a ~7.5B parameter multimodal visual backbone for autonomous driving, pretrained under a multi-teacher distillation framework combining DINOv2/VGGT (geometry & semantics), Cosmos Tokenizer (visual-generation supervision), and a 7B VLM (semantic alignment). I owned the Video Head / Render Decoder, realizing visual-token distillation via the Cosmos CI Tokenizer and systematically analyzing token-space alignment. <br>
     </div>
@@ -670,11 +673,11 @@ Projects
     <img src="images/publication/StyleShield/styleshield.png" alt="DIAL model architecture" width="200" height="100" style="margin-right: 20px;">
     <div>
         <strong>Does It Appear Less AI-Generated? Using Flow Matching to Test Detectors Across a Continuum of Rewrite Strengths</strong><br>
-        <i style="font-size: 13px;">
+        <i class="publication-authors">
         <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>&dagger;
         </i><br>
         DIAL uses flow matching to rewrite the same passage at different strengths. Comparing detector scores and human ratings across these rewrites shows how stylistic changes affect judgments of AI authorship and how much of the original meaning survives.<br>
-        <b><i style="color:#83a1c7;">NAACL 2027 submission &nbsp;</i></b>
+        <b><i style="color:#83a1c7;">ACL 2027 submission &nbsp;</i></b>
         <a href="https://arxiv.org/abs/2605.00924" target="_blank"><em>[arxiv]</em></a>
         <a href="https://github.com/Ethan-Zheng136/DIAL"><em>[code]</em></a>
         <a href="https://github.com/Ethan-Zheng136/DIAL"><em>[dataset]</em></a>
@@ -685,10 +688,10 @@ Projects
     <img src="images/publication/hyper/overview.png" alt="Hyper" width="200" height="100" style="margin-right: 20px;">
     <div>
         <strong>Hyper<sup>2</sup>: Unleashing Hyperbolic Geometry's Full Potential through Dual-Space Consistency</strong><br>
-        <i style="font-size: 13px;">
+        <i class="publication-authors">
         <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>&dagger;,
-        <a href="#" target="_blank"><strong>Haiyang Xu</strong></a>,
-        <a href="#" target="_blank"><strong>Tianyu Gao</strong></a>
+        <span>Haiyang Xu</span>,
+        <span>Tianyu Gao</span>
         </i><br>
         Hyper<sup>2</sup> identifies cross-geometry mismatch as the bottleneck of hyperbolic point cloud completion and resolves it via dual-space consistency, achieving 22.9% CD reduction with only 1.6% FLOPs overhead.<br>
         <b><i style="color:#83a1c7;">BMVC 2026 &nbsp;</i></b>
@@ -702,13 +705,13 @@ Projects
     <img src="images/publication/umpe/pipeline.png" alt="UMPE" width="200" height="100" style="margin-right: 20px;">
     <div>
         <strong>Unified Map Prior Encoder for Mapping and Planning</strong><br>
-       <i style="font-size: 13px;">
-    <a target="_blank">Zongzheng Zhang</a><sup>*</sup>, 
-    <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a><sup>*</sup>, 
-    <a target="_blank">Sizhe Zou</a><sup>*</sup>, 
-    <a target="_blank">Zhenxin Zhu</a>,
-    <a target="_blank">Guoxuan Chi</a>,
-    <a target="_blank">Anqing Jiang</a>,
+       <i class="publication-authors">
+    <span>Zongzheng Zhang</span><sup>*</sup>,
+    <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a><sup>*</sup>,
+    <span>Sizhe Zou</span><sup>*</sup>,
+    <span>Zhenxin Zhu</span>,
+    <span>Guoxuan Chi</span>,
+    <span>Anqing Jiang</span>,
     <a href="https://sites.google.com/view/fromandto" target="_blank">Hao Zhao</a>&dagger;
     </i><br>
     UMPE addresses the underutilization of heterogeneous map priors in autonomous driving through a unified dual-branch encoder that integrates HD/SD vector maps, satellite imagery, and rasterized SD maps with BEV features. <br>
@@ -724,12 +727,12 @@ Projects
     <img src="images/publication/DriveCTR/DriveCTR.png" alt="RuleCraft" width="200" height="100" style="margin-right: 20px;">
     <div>
         <strong>DriveCombo: Benchmarking Compositional Traffic Rule Reasoning in Autonomous Driving</strong><br>
-       <i style="font-size: 13px;">
-    <a href="https://estrellama.github.io" target="_blank">Enhui Ma</a><sup>*</sup>, 
-    <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a><sup>*</sup>, 
-    <a target="_blank">Jiahuan Zhang</a><sup>*</sup>,
-    <a target="_blank">Tao Tang</a>,
-    <a target="_blank">Yuhang Lu</a>,
+       <i class="publication-authors">
+    <a href="https://estrellama.github.io" target="_blank">Enhui Ma</a><sup>*</sup>,
+    <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a><sup>*</sup>,
+    <span>Jiahuan Zhang</span><sup>*</sup>,
+    <span>Tao Tang</span>,
+    <span>Yuhang Lu</span>,
     <a href="https://www.yukaicheng.cn/" target="_blank">Kaicheng Yu</a>&dagger;
     </i><br>
     DriveCombo is a novel benchmark designed to evaluate and enhance the complex traffic rule reasoning capabilities of multimodal large language models in autonomous driving.
@@ -746,10 +749,10 @@ Projects
     <img src="images/publication/OpenlaneV3/craft.png" alt="OpenlaneV3" width="200" height="100" style="margin-right: 20px;">
     <div>
         <strong>Openlane-V3</strong><br>
-       <i style="font-size: 13px;">
-    <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>, 
-    <a target="_blank">Zongzheng Zhang</a>, 
-    <a target="_blank">Jijun Wang</a>,
+       <i class="publication-authors">
+    <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>,
+    <span>Zongzheng Zhang</span>,
+    <span>Jijun Wang</span>,
     <a href="https://sites.google.com/view/fromandto" target="_blank">Hao Zhao</a>&dagger;
     </i><br>
     OpenLane-V3 is an extended version of the OpenLaneV2 benchmark, integrating additional modalities including 3D traffic light and traffic sign annotations with semantic and positional information.  <br>
@@ -763,14 +766,14 @@ Projects
     <img src="images/publication/uncertainty/overview.png" alt="Uncertainty" width="200" height="100" style="margin-right: 20px;">
     <div>
         <strong>Delving into Mapping Uncertainty for Mapless Trajectory Prediction</strong><br>
-        <i style="font-size: 13px;">
-            <a target="_blank">Zongzheng Zhang</a><sup>*</sup>, 
-            <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a><sup>*</sup>, 
-            <a target="_blank">Xuchong Qiu</a><sup>*</sup>, 
-            <a target="_blank">Boran Zhang</a>, 
+        <i class="publication-authors">
+            <span>Zongzheng Zhang</span><sup>*</sup>,
+            <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a><sup>*</sup>,
+            <span>Xuchong Qiu</span><sup>*</sup>,
+            <span>Boran Zhang</span>,
             <a href="https://www.gilitschenski.org/igor" target="_blank">Igor Gilitschenski</a>,
-            <a target="_blank">Xunjiang Gu</a>, 
-            <a href="https://hangzhaomit.github.io" target="_blank">Hang Zhao</a>&dagger;, 
+            <span>Xunjiang Gu</span>,
+            <a href="https://hangzhaomit.github.io" target="_blank">Hang Zhao</a>&dagger;,
             <a href="https://sites.google.com/view/fromandto" target="_blank">Hao Zhao</a>&dagger;
         </i><br>
         Propose lightweight Proprioceptive Scenario Gating module and Covariance-Based Map Uncertainty model, achieving up to 23.6% performance improvement over prior SOTA methods.<br>
@@ -787,15 +790,15 @@ Projects
     <img src="images/publication/chameleon/overview.png" alt="Chameleon" width="200" height="100" style="margin-right: 20px;">
     <div>
         <strong>Chameleon: Fast-slow Neuro-symbolic Lane Topology Extraction</strong><br>
-        <i style="font-size: 13px;">
-            <a target="_blank">Zongzheng Zhang</a>, 
-            <a target="_blank">Xinrun Li</a>, 
-            <a target="_blank">Sizhe Zou</a>, 
-            <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>, 
-            <a target="_blank">Guoxuan Chi</a>, 
-            <a target="_blank">Siqi Li</a>, 
-            <a href="https://hangzhaomit.github.io" target="_blank">Hang Zhao</a>&dagger;, 
-            <a href="https://sites.google.com/view/fromandto" target="_blank">Hao Zhao</a>&dagger; 
+        <i class="publication-authors">
+            <span>Zongzheng Zhang</span>,
+            <span>Xinrun Li</span>,
+            <span>Sizhe Zou</span>,
+            <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>,
+            <span>Guoxuan Chi</span>,
+            <span>Siqi Li</span>,
+            <a href="https://hangzhaomit.github.io" target="_blank">Hang Zhao</a>&dagger;,
+            <a href="https://sites.google.com/view/fromandto" target="_blank">Hao Zhao</a>&dagger;
         </i><br>
         Propose neuro-symbolic algorithm combining symbolic reasoning with Chain-of-Thought VLMs, reducing inference time from >200s to 0.1-8s per frame with 5% accuracy improvement.<br>
         <b><i style="color:#83a1c7;">ICRA 2025 (Oral) &nbsp;</i></b>
@@ -810,8 +813,8 @@ Projects
     <img src="images/publication/PointHypE/svdformer.jpg" alt="PointHypE" width="200" height="100" style="margin-right: 20px;">
     <div>
         <strong>Enhanced Point Cloud Reconstruction with PTv3 and Dual Hyper in SVDFormer</strong><br>
-       <i style="font-size: 13px;">
-    <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>, 
+       <i class="publication-authors">
+    <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>,
     <a href="https://estrellama.github.io" target="_blank">Boran Zhang</a>
     <!-- <a href="https://www.yukaicheng.cn/" target="_blank">Haiyang Xu</a>, -->
     </i><br>
@@ -825,9 +828,9 @@ Projects
     <img src="images/publication/brain/bci.png" alt="Brain" width="200" height="100" style="margin-right: 20px;">
     <div>
         <strong>Brain-Controlled Robotic Arm</strong><br>
-       <i style="font-size: 13px;">
-    <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>, 
-    <a target="_blank">Jincheng Yang</a>,
+       <i class="publication-authors">
+    <a href="https://ethan-zheng136.github.io" target="_blank"><strong>Guantian Zheng</strong></a>,
+    <span>Jincheng Yang</span>,
     <a href="https://ieeexplore.ieee.org/author/37086347850" target="_blank">Dawei Ye</a>&dagger;
     </i><br>
     Achieved real-time recognition and control of a single hand with five degrees of freedom, with future plans to enable assisting paralyzed individuals in daily tasks such as eating, gripping, and writing. <br>
